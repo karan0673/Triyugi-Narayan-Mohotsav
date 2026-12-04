@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
+import { UsersService } from './users.service';
 
-// TODO: controller, service, and repository for "users". See docs/api-design.md.
-@Module({})
+// TODO (step 2): UsersController for invites, team list, permissions, and disabling members.
+@Module({ providers: [UsersService], exports: [UsersService] })
 export class UsersModule {}

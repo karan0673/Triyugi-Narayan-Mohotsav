@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { CTA } from '@/content/landing';
+import { AuthLink } from './auth-link';
 
 export function Cta() {
   return (
@@ -12,7 +12,7 @@ export function Cta() {
         <h2 className="heading-xl max-w-2xl">{CTA.title}</h2>
         <p className="lead max-w-xl">{CTA.text}</p>
         <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
-          <Link href="/login" className="btn btn-gold">Log in</Link>
+          <AuthLink className="btn btn-gold" />
           <a href="#features" className="btn btn-outline">Explore features</a>
         </div>
         <span className="pt-1 text-xs text-pearl-muted">{CTA.note}</span>

@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { HERO, IMAGES } from '@/content/landing';
+import { AuthLink } from './auth-link';
 import { SampleTag } from './sample-tag';
 
 export function Hero() {
@@ -14,7 +14,7 @@ export function Hero() {
           <h1 className="heading-xl">{HERO.title}</h1>
           <p className="lead max-w-xl">{HERO.text}</p>
           <div className="flex flex-wrap items-center gap-4 pt-1">
-            <Link href={HERO.primaryCta.href} className="btn btn-gold">{HERO.primaryCta.label}</Link>
+            <AuthLink className="btn btn-gold" />
             <a href={HERO.secondaryCta.href} className="btn btn-outline">{HERO.secondaryCta.label}</a>
           </div>
           <dl className="mt-4 grid max-w-xl grid-cols-1 gap-4 border-t border-line pt-5 sm:grid-cols-3">

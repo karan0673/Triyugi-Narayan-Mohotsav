@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { NAV_LINKS, SITE } from '@/content/landing';
+import { AuthLink } from './auth-link';
 import { LogoMark } from './logo-mark';
 
 function LangSwitch({ className = '' }: { className?: string }) {
@@ -75,7 +76,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-4">
           <LangSwitch className="hidden sm:flex" />
-          <Link href="/login" className="btn btn-gold btn-sm">Log in</Link>
+          <AuthLink className="btn btn-gold btn-sm" />
           <button
             type="button"
             className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-line text-pearl lg:hidden"
@@ -104,7 +105,7 @@ export function Navbar() {
             ))}
             <div className="flex items-center justify-between py-4">
               <LangSwitch className="flex" />
-              <Link href="/login" className="btn btn-gold">Log in</Link>
+              <AuthLink className="btn btn-gold" />
             </div>
           </nav>
         </div>

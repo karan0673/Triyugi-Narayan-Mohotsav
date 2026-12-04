@@ -31,6 +31,9 @@ const sessionSchema = new Schema(
   {
     userId: ref('User', true),
     refreshTokenHash: { type: String, required: true },
+    prevRefreshTokenHash: String, // previous token, used to detect reuse after rotation
+    rotatedAt: Date,
+    persistent: { type: Boolean, default: false }, // true when "keep me signed in" was ticked
     userAgent: String,
     ip: String,
     expiresAt: { type: Date, required: true },
