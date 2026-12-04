@@ -4,9 +4,9 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
+import { type UserRecord, Users } from '../../database/models';
+import { ACCESS_COOKIE } from '../../modules/auth/auth.constants';
 import { IS_PUBLIC_KEY } from '../decorators/public.decorator';
-
-export const ACCESS_COOKIE = 'access_token';
 
 @Injectable()
 export class JwtAuthGuard implements CanActivate {
@@ -25,17 +25,21 @@ export class JwtAuthGuard implements CanActivate {
 
     const req = context.switchToHttp().getRequest();
     const token: string | undefined = req.cookies?.[ACCESS_COOKIE];
-    if (!token) throw new UnauthorizedException({ code: 'UNAUTHENTICATED' });
+    if (!token) throw new UnauthorizedException({ code: 'UNAUTHENTICATED', message: 'Please log in.' });
 
     try {
-      const payload = await this.jwt.verifyAsync(token, {
-        secret: this.config.get<string>('JWT_ACCESS_SECRET'),
+      const payload = await this.jwt.verifyAsync<{ sub: string }>(token, {
+        secret: this.config.getOrThrow<string>('JWT_ACCESS_SECRET'),
       });
-      // TODO: load the user from the database to honour disabled accounts immediately.
-      req.user = { id: payload.sub, role: payload.role, permissions: payload.permissions ?? {} };
+
+      // Read role and permissions fresh, so a disabled account or changed permission applies at once.
+      const user = await Users.findById(payload.sub).select('role permissions status').lean<UserRecord>();
+      if (!user || user.status !== 'active') throw new Error('inactive');
+
+      req.user = { id: String(user._id), role: user.role, permissions: user.permissions ?? {} };
       return true;
     } catch {
-      throw new UnauthorizedException({ code: 'UNAUTHENTICATED' });
+      throw new UnauthorizedException({ code: 'UNAUTHENTICATED', message: 'Please log in.' });
     }
   }
 }

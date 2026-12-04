@@ -56,6 +56,10 @@ one before building a feature. If code and docs disagree, ask before changing ei
 - Mark public routes with `@Public()`; protect others with `@RequirePermissions(...)` or `@Roles(...)`
 - Login errors must be generic ("incorrect email or password"). Rate-limit login.
 - Write an `activityLogs` entry for every create, update, and delete
+- Auth uses httpOnly cookies (`access_token`, `refresh_token`) plus a readable `csrf_token` cookie that the
+  browser echoes in the `X-CSRF-Token` header on every POST, PATCH, PUT, and DELETE. Public routes skip CSRF
+  unless marked `@RequireCsrf()`. There is no public sign-up: admins invite members.
+- Use the single mongoose instance exported by `@triyugi/db` (do not use `@nestjs/mongoose`).
 
 ## Frontend conventions
 - Mobile-first. Minimum 16px text and 44px touch targets.

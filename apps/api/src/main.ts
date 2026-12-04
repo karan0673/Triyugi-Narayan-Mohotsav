@@ -13,6 +13,7 @@ async function bootstrap() {
   app.use(helmet());
   app.use(cookieParser());
   app.enableCors({ origin: config.get<string>('WEB_ORIGIN'), credentials: true });
+  app.enableShutdownHooks();
 
   const port = config.get<number>('PORT') ?? 4000;
   await app.listen(port);

@@ -1,5 +1,8 @@
 import mongoose from 'mongoose';
 
+/** Re-exported so the API and worker use the exact same mongoose instance as the models. */
+export { mongoose };
+
 export async function connectDb(uri: string): Promise<typeof mongoose> {
   mongoose.set('strictQuery', true);
   return mongoose.connect(uri);
